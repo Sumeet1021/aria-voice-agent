@@ -1,7 +1,12 @@
+
 const express = require("express");
 const router = express.Router();
 
 const Handoff = require("../models/Handoff");
+const requireToolSecret = require("../middleware/requireToolSecret");
+
+// Protect all handoff endpoints
+router.use(requireToolSecret);
 
 // Create a human handoff request
 router.post("/", async (req, res) => {

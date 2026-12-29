@@ -4,6 +4,11 @@ const router = express.Router();
 
 const Order = require("../models/Order");
 
+const requireToolSecret = require("../middleware/requireToolSecret");
+
+// Protect all order endpoints
+router.use(requireToolSecret);
+
 // Verify customer details and get order information
 router.post("/lookup", async (req, res) => {
   try {
@@ -67,7 +72,12 @@ router.post("/cancel", async (req, res) => {
     const { orderId, phoneLast4, confirmed } = req.body;
 
     // Require explicit customer confirmation
-    if (confirmed !== true) {
+    const isConfirmed =
+  confirmed === true ||
+  (typeof confirmed === "string" &&
+    confirmed.trim().toLowerCase() === "true");
+
+if (!isConfirmed) {
       return res.status(400).json({
         success: false,
         message: "Customer confirmation is required before cancelling the order.",
