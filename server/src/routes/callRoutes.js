@@ -2,8 +2,11 @@ const express = require("express");
 const router = express.Router();
 
 const Call = require("../models/Call");
+const {
+  enrichBolnaExecution,
+} = require("../services/bolnaExecutionService");
 
-// Save a call record
+// Save a browser call record and start background enrichment.
 router.post("/", async (req, res) => {
   try {
     const {
@@ -22,10 +25,15 @@ router.post("/", async (req, res) => {
       durationSeconds,
     } = req.body;
 
-    if (!callId || !Array.isArray(transcript)) {
+    if (
+      !callId ||
+      typeof callId !== "string" ||
+      callId.length > 200 ||
+      !Array.isArray(transcript)
+    ) {
       return res.status(400).json({
         success: false,
-        message: "Call ID and transcript are required.",
+        message: "A valid call ID and transcript are required.",
       });
     }
 
@@ -45,9 +53,16 @@ router.post("/", async (req, res) => {
       durationSeconds,
     });
 
+    // Enrich after saving. Do not make the browser wait for Bolna.
+    setImmediate(() => {
+      enrichBolnaExecution(callId).catch((error) => {
+        console.error("Background enrichment error:", error.message);
+      });
+    });
+
     return res.status(201).json({
       success: true,
-      message: "Call record saved successfully.",
+      message: "Call record saved. Bolna enrichment started.",
       call,
     });
   } catch (error) {
@@ -60,7 +75,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-// Get call history
+// Get call history.
 router.get("/", async (req, res) => {
   try {
     const calls = await Call.find().sort({ createdAt: -1 });

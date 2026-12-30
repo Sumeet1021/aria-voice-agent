@@ -11,9 +11,9 @@ export async function checkBackendHealth() {
   return response.json();
 }
 
-// Fetch call history
+// Fetch safe dashboard call history
 export async function getCallHistory() {
-  const response = await fetch(`${API_BASE_URL}/calls`);
+  const response = await fetch(`${API_BASE_URL}/dashboard/calls`);
 
   if (!response.ok) {
     throw new Error("Unable to fetch call history");
@@ -22,9 +22,9 @@ export async function getCallHistory() {
   return response.json();
 }
 
-// Fetch human handoff requests
+// Fetch safe dashboard handoff information
 export async function getHandoffs() {
-  const response = await fetch(`${API_BASE_URL}/handoffs`);
+  const response = await fetch(`${API_BASE_URL}/dashboard/handoffs`);
 
   if (!response.ok) {
     throw new Error("Unable to fetch handoff requests");

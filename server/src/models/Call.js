@@ -49,6 +49,12 @@ const callSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+
+    verificationStatus: {
+  type: String,
+  enum: ["Yes", "No", "Not Applicable", "Unknown"],
+  default: "Unknown",
+},
     resolution: {
       type: String,
       enum: ["Resolved", "Unresolved", "Transferred", "In Progress"],

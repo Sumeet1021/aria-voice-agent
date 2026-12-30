@@ -1,0 +1,160 @@
+.settings-card {
+  width: 100%;
+  max-width: 760px;
+  margin: 25px auto;
+  padding: 25px;
+  background: #131b2e;
+  border: 1px solid #263149;
+  border-radius: 18px;
+  color: #f1f5f9;
+  text-align: left;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.settings-eyebrow {
+  color: #a78bfa;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.settings-header h3 {
+  color: #f8fafc;
+  font-size: 20px;
+  margin: 8px 0;
+}
+
+.settings-header p,
+.setting-group small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.reset-settings {
+  color: #c4b5fd;
+  background: #292344;
+  border: 1px solid #514174;
+  border-radius: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.setting-group {
+  margin-bottom: 23px;
+}
+
+.setting-group label {
+  display: block;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 11px;
+}
+
+.tone-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-bottom: 9px;
+}
+
+.tone-option {
+  padding: 11px 6px;
+  background: #202b40;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.tone-option.selected {
+  background: #382b61;
+  color: #ddd6fe;
+  border-color: #a78bfa;
+}
+
+.setting-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.setting-label-row strong {
+  color: #c4b5fd;
+  font-size: 14px;
+}
+
+.setting-group input[type="range"] {
+  width: 100%;
+  accent-color: #a78bfa;
+  cursor: pointer;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #64748b;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.setting-group select,
+.setting-group textarea {
+  width: 100%;
+  padding: 12px;
+  color: #e2e8f0;
+  background: #0d1527;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.setting-group select:focus,
+.setting-group textarea:focus {
+  border-color: #a78bfa;
+}
+
+.setting-group textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.setting-group small {
+  display: block;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.settings-note {
+  padding: 12px;
+  border-radius: 9px;
+  background: #20213a;
+  color: #c4b5fd;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .settings-card {
+    padding: 18px 14px;
+  }
+
+  .settings-header {
+    flex-direction: column;
+  }
+
+  .tone-options {
+    grid-template-columns: 1fr;
+  }
+}

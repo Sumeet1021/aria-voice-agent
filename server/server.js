@@ -6,6 +6,9 @@ const connectDB = require("./src/config/db");
 const orderRoutes = require("./src/routes/orderRoutes");
 const handoffRoutes = require("./src/routes/handoffRoutes");
 const callRoutes = require("./src/routes/callRoutes");
+const bolnaSessionRoutes = require("./src/routes/bolnaSessionRoutes");
+const bolnaVoicePreviewRoutes = require("./src/routes/bolnaVoicePreviewRoutes");
+const dashboardRoutes = require("./src/routes/dashboardRoutes");
 
 const app = express();
 
@@ -35,7 +38,9 @@ app.use("/api/handoffs", handoffRoutes);
 
 // Call history routes
 app.use("/api/calls", callRoutes);
-
+app.use("/api/bolna-session", bolnaSessionRoutes);
+app.use("/api/bolna-voice-previews", bolnaVoicePreviewRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {

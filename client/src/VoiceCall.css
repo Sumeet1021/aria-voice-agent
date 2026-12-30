@@ -1,0 +1,370 @@
+.voice-call-section {
+  width: 100%;
+  margin: 30px 0;
+  color: #f1f5f9;
+}
+
+.voice-card {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px;
+  background: linear-gradient(145deg, #151e33, #101729);
+  border: 1px solid #293650;
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.voice-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.voice-eyebrow {
+  color: #a78bfa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.voice-card-header h2 {
+  color: #f8fafc;
+  font-size: 27px;
+  margin: 9px 0;
+  font-weight: 700;
+}
+
+.voice-card-header p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: 30px;
+  background: #202b40;
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+.connection-dot {
+  width: 7px;
+  height: 7px;
+  background: #94a3b8;
+  border-radius: 50%;
+}
+
+.connection-status.active {
+  color: #86efac;
+  background: #142c27;
+}
+
+.connection-status.active .connection-dot {
+  background: #4ade80;
+  box-shadow: 0 0 10px #4ade80;
+}
+
+.connection-status.connecting,
+.connection-status.ringing {
+  color: #fcd34d;
+}
+
+.connection-status.connecting .connection-dot,
+.connection-status.ringing .connection-dot {
+  background: #fbbf24;
+  animation: voice-pulse 1s infinite;
+}
+
+.connection-status.ended {
+  color: #cbd5e1;
+}
+
+.voice-agent-area {
+  padding: 45px 15px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.voice-orb {
+  width: 135px;
+  height: 135px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, #a78bfa 0%, #6d4bc3 55%, #35265d 100%);
+  box-shadow:
+    0 0 0 12px rgba(167, 139, 250, 0.06),
+    0 0 45px rgba(139, 92, 246, 0.35);
+  transition: transform 0.3s ease;
+}
+
+.voice-orb.speaking {
+  animation: orb-speaking 1.4s ease-in-out infinite;
+}
+
+.voice-orb-inner {
+  width: 95px;
+  height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #20173e, #31205b);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.voice-orb-inner span {
+  font-size: 42px;
+  font-weight: 800;
+  color: white;
+}
+
+.voice-agent-area h3 {
+  margin-top: 25px;
+  font-size: 21px;
+  color: #f8fafc;
+}
+
+.voice-agent-area > p {
+  margin-top: 9px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.voice-caption {
+  margin-top: 14px;
+  padding: 7px 13px;
+  background: #202b40;
+  color: #a5b4fc;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.voice-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  margin: 10px 0 28px;
+}
+
+.voice-controls button {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 25px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.voice-controls button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.voice-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.start-call-button {
+  background: linear-gradient(135deg, #8b5cf6, #6d4bc3);
+  color: white;
+  min-width: 175px;
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.25);
+}
+
+.start-call-button span {
+  margin-right: 8px;
+}
+
+.mute-call-button {
+  color: #ddd6fe;
+  background: #31265a;
+}
+
+.end-call-button {
+  color: white;
+  background: #be3b50;
+}
+
+.voice-error {
+  margin: 0 0 22px;
+  padding: 13px;
+  color: #fecaca;
+  background: #3a1e2a;
+  border: 1px solid #713044;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.transcript-panel {
+  padding: 20px;
+  background: #0d1527;
+  border: 1px solid #263149;
+  border-radius: 15px;
+}
+
+.transcript-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.transcript-heading h3 {
+  font-size: 14px;
+  color: #f8fafc;
+}
+
+.transcript-heading span {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.transcript-empty {
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.transcript-empty > span {
+  font-size: 27px;
+  color: #a78bfa;
+  margin-bottom: 9px;
+}
+
+.transcript-empty p {
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.transcript-empty small {
+  color: #64748b;
+  font-size: 10px;
+  margin-top: 7px;
+}
+
+.transcript-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.transcript-message {
+  padding: 12px 14px;
+  border-radius: 10px;
+  max-width: 90%;
+}
+
+.agent-message {
+  align-self: flex-start;
+  background: #25213e;
+  border: 1px solid #493c75;
+}
+
+.customer-message {
+  align-self: flex-end;
+  background: #172b36;
+  border: 1px solid #295063;
+}
+
+.message-role {
+  display: block;
+  color: #a78bfa;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.customer-message .message-role {
+  color: #67e8f9;
+}
+
+.transcript-message p {
+  font-size: 12px;
+  color: #e2e8f0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.voice-privacy-note {
+  margin-top: 17px;
+  text-align: center;
+  color: #64748b;
+  font-size: 10px;
+}
+
+@keyframes voice-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes orb-speaking {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@media (max-width: 600px) {
+  .voice-card {
+    padding: 20px 14px;
+  }
+
+  .voice-card-header {
+    flex-direction: column;
+  }
+
+  .voice-agent-area {
+    padding-top: 35px;
+  }
+
+  .voice-orb {
+    width: 115px;
+    height: 115px;
+  }
+
+  .voice-orb-inner {
+    width: 80px;
+    height: 80px;
+  }
+
+  .voice-controls {
+    flex-wrap: wrap;
+  }
+
+  .voice-controls button {
+    padding: 12px 17px;
+  }
+
+  .transcript-panel {
+    padding: 14px;
+  }
+}
+.voice-save-status {
+  text-align: center;
+  color: #86efac;
+  font-size: 12px;
+  margin: 0 0 18px;
+}
