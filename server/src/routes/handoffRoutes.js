@@ -10,10 +10,26 @@ router.use(requireToolSecret);
 
 // Create a human handoff request
 router.post("/", async (req, res) => {
+  console.log("Handoff POST request received.");
+
   try {
-    const { customerName, orderId, reason, conversationSummary } = req.body;
+    const {
+      customerName,
+      orderId,
+      reason,
+      conversationSummary,
+    } = req.body;
+
+    console.log("Handoff request details:", {
+      customerName: customerName || "Unknown",
+      orderId: orderId || "Not provided",
+      reason: reason || "Not provided",
+      hasConversationSummary: Boolean(conversationSummary),
+    });
 
     if (!reason || !conversationSummary) {
+      console.log("Handoff rejected: Required fields missing.");
+
       return res.status(400).json({
         success: false,
         message: "Reason and conversation summary are required.",
@@ -26,6 +42,11 @@ router.post("/", async (req, res) => {
       reason,
       conversationSummary,
     });
+
+    console.log(
+      "Handoff saved successfully. MongoDB ID:",
+      handoff._id
+    );
 
     return res.status(201).json({
       success: true,
@@ -46,6 +67,8 @@ router.post("/", async (req, res) => {
 router.get("/", async (req, res) => {
   try {
     const handoffs = await Handoff.find().sort({ createdAt: -1 });
+
+    console.log("Handoff records fetched:", handoffs.length);
 
     return res.status(200).json({
       success: true,
