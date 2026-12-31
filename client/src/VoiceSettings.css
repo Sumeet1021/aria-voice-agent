@@ -1,13 +1,17 @@
+
+/* ===== ARIA VOICE SETTINGS - PREMIUM MULTI-COLOR THEME ===== */
+
 .settings-card {
   width: 100%;
   max-width: 760px;
   margin: 25px auto;
   padding: 25px;
-  background: #131b2e;
-  border: 1px solid #263149;
+  background: linear-gradient(145deg, #111A19, #10131A);
+  border: 1px solid #34443F;
   border-radius: 18px;
-  color: #f1f5f9;
+  color: #F0FDF4;
   text-align: left;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25);
 }
 
 .settings-header {
@@ -19,45 +23,110 @@
 }
 
 .settings-eyebrow {
-  color: #a78bfa;
+  color: #6EE7B7;
   font-size: 10px;
   letter-spacing: 2px;
   font-weight: 800;
 }
 
 .settings-header h3 {
-  color: #f8fafc;
+  color: #F8FAFC;
   font-size: 20px;
   margin: 8px 0;
 }
 
 .settings-header p,
 .setting-group small {
-  color: #94a3b8;
+  color: #A5B4B0;
   font-size: 11px;
 }
 
 .reset-settings {
-  color: #c4b5fd;
-  background: #292344;
-  border: 1px solid #514174;
+  color: #A7F3D0;
+  background: linear-gradient(135deg, #174332, #203B32);
+  border: 1px solid #39775A;
   border-radius: 8px;
   padding: 9px 12px;
   cursor: pointer;
   font-size: 11px;
+  transition: 0.25s ease;
 }
 
+.reset-settings:hover {
+  background: #286044;
+  border-color: #6EE7B7;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* INDIVIDUAL SETTING TILES */
+
 .setting-group {
-  margin-bottom: 23px;
+  margin-bottom: 18px;
+  padding: 19px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Voice - Emerald */
+.setting-group:nth-of-type(1) {
+  background: linear-gradient(135deg, #142F26, #18251F);
+  border-color: #315E49;
+}
+
+/* Tone - Purple */
+.setting-group:nth-of-type(2) {
+  background: linear-gradient(135deg, #28213D, #1C1B2A);
+  border-color: #514273;
+}
+
+/* Speed - Blue */
+.setting-group:nth-of-type(3) {
+  background: linear-gradient(135deg, #152D40, #18232F);
+  border-color: #315A78;
+}
+
+/* Language - Amber */
+.setting-group:nth-of-type(4) {
+  background: linear-gradient(135deg, #382A1A, #231F19);
+  border-color: #72552E;
+}
+
+/* Reply Length - Teal */
+.setting-group:nth-of-type(5) {
+  background: linear-gradient(135deg, #153430, #192522);
+  border-color: #356B60;
+}
+
+/* Custom Instructions - Rose */
+.setting-group:nth-of-type(6) {
+  background: linear-gradient(135deg, #35212B, #241A21);
+  border-color: #704052;
+}
+
+.setting-group:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
 }
 
 .setting-group label {
   display: block;
-  color: #e2e8f0;
+  color: #F1F5F9;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 11px;
 }
+
+.setting-group small {
+  display: block;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+/* TONE OPTIONS */
 
 .tone-options {
   display: grid;
@@ -68,19 +137,28 @@
 
 .tone-option {
   padding: 11px 6px;
-  background: #202b40;
-  color: #cbd5e1;
-  border: 1px solid #334155;
+  background: rgba(9, 12, 20, 0.45);
+  color: #DDD6FE;
+  border: 1px solid #554777;
   border-radius: 9px;
   cursor: pointer;
   font-size: 12px;
+  transition: 0.2s ease;
+}
+
+.tone-option:hover {
+  background: #393052;
+  border-color: #A78BFA;
 }
 
 .tone-option.selected {
-  background: #382b61;
-  color: #ddd6fe;
-  border-color: #a78bfa;
+  background: linear-gradient(135deg, #514078, #393052);
+  color: #FFFFFF;
+  border-color: #C4B5FD;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.16);
 }
+
+/* SPEECH SPEED */
 
 .setting-label-row {
   display: flex;
@@ -89,40 +167,65 @@
 }
 
 .setting-label-row strong {
-  color: #c4b5fd;
+  color: #7DD3FC;
   font-size: 14px;
 }
 
 .setting-group input[type="range"] {
   width: 100%;
-  accent-color: #a78bfa;
+  accent-color: #38BDF8;
   cursor: pointer;
 }
 
 .range-labels {
   display: flex;
   justify-content: space-between;
-  color: #64748b;
+  color: #A5B4C0;
   font-size: 10px;
   margin-top: 5px;
 }
 
+/* SELECT INPUTS */
+
 .setting-group select,
 .setting-group textarea {
   width: 100%;
+  box-sizing: border-box;
   padding: 12px;
-  color: #e2e8f0;
-  background: #0d1527;
-  border: 1px solid #334155;
+  color: #F1F5F9;
+  background: rgba(8, 13, 18, 0.65);
+  border: 1px solid #526174;
   border-radius: 9px;
   font: inherit;
   font-size: 12px;
   outline: none;
+  transition: 0.2s ease;
 }
 
-.setting-group select:focus,
-.setting-group textarea:focus {
-  border-color: #a78bfa;
+.setting-group:nth-of-type(4) select {
+  border-color: #80613A;
+}
+
+.setting-group:nth-of-type(5) select {
+  border-color: #39766A;
+}
+
+.setting-group select:focus {
+  border-color: #7DD3FC;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+.setting-group select option {
+  background: #151D25;
+  color: #F8FAFC;
+}
+
+/* CUSTOM INSTRUCTIONS */
+
+.setting-group:nth-of-type(6) textarea {
+  background: rgba(19, 12, 17, 0.55);
+  border-color: #754052;
+  color: #FFF1F5;
 }
 
 .setting-group textarea {
@@ -130,20 +233,30 @@
   line-height: 1.6;
 }
 
-.setting-group small {
-  display: block;
-  margin-top: 8px;
-  line-height: 1.6;
+.setting-group textarea::placeholder {
+  color: #C19BAA;
 }
 
-.settings-note {
-  padding: 12px;
-  border-radius: 9px;
-  background: #20213a;
-  color: #c4b5fd;
-  font-size: 11px;
-  line-height: 1.6;
+.setting-group:nth-of-type(6) textarea:focus {
+  border-color: #FB7185;
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.12);
 }
+
+/* SETTINGS NOTE */
+
+.settings-note {
+  padding: 14px;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #18372C, #20243A);
+  border: 1px solid #46624F;
+  border-left: 3px solid #6EE7B7;
+  color: #D1FAE5;
+  font-size: 11px;
+  line-height: 1.7;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 600px) {
   .settings-card {
@@ -156,5 +269,9 @@
 
   .tone-options {
     grid-template-columns: 1fr;
+  }
+
+  .setting-group {
+    padding: 15px;
   }
 }

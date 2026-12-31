@@ -95,7 +95,56 @@ function normalizeSpeaker(role) {
 
   return null;
 }
+function inferIntentFromText(transcript = [], summary = "") {
+  const transcriptText = transcript
+    .map((item) => item.message || "")
+    .join(" ");
 
+  const text = `${transcriptText} ${summary}`.toLowerCase();
+
+  const intentRules = [
+    {
+      intent: "Damaged or Defective Product",
+      pattern: /\b(damaged|damage|broken|cracked|leaking|defective|wrong item|missing item)\b/,
+    },
+    {
+      intent: "Order Cancellation",
+      pattern: /\b(cancel|cancellation|cancel my order|stop my order)\b/,
+    },
+    {
+      intent: "Return or Refund",
+      pattern: /\b(return|refund|money back|exchange)\b/,
+    },
+    {
+      intent: "Order Status",
+      pattern: /\b(order status|where is my order|tracking|track my order|shipment status|out for delivery|shipped)\b/,
+    },
+    {
+      intent: "Delivery Policy",
+      pattern: /\b(delivery policy|shipping charge|delivery charge|free shipping|free delivery|delivery time|how long.*deliver)\b/,
+    },
+    {
+      intent: "Product Review",
+      pattern: /\b(review|rating|feedback|rate this product)\b/,
+    },
+    {
+      intent: "Medical Advice",
+      pattern: /\b(medicine|medication|prescription|dermatologist|diagnosis|medical advice)\b/,
+    },
+    {
+      intent: "Product Information",
+      pattern: /\b(ingredients|ingredient|how to use|benefits|product details)\b/,
+    },
+  ];
+
+  for (const rule of intentRules) {
+    if (rule.pattern.test(text)) {
+      return rule.intent;
+    }
+  }
+
+  return "Unknown";
+}
 function getMessageTimestamp(item, callStartAt) {
   if (item.ts) {
     const date = new Date(item.ts);
@@ -298,10 +347,20 @@ const callOutcomeRaw = findExtraction(
       update.orderId = orderId.trim().toUpperCase();
     }
 
-    if (typeof intent === "string" && intent.trim()) {
-      update.intent = intent.trim();
-    }
+   const inferredIntent = inferIntentFromText(
+  structuredTranscript,
+  summary || ""
+);
 
+if (
+  typeof intent === "string" &&
+  intent.trim() &&
+  intent.trim().toLowerCase() !== "unknown"
+) {
+  update.intent = intent.trim();
+} else if (inferredIntent !== "Unknown") {
+  update.intent = inferredIntent;
+}
     if (language) update.language = language;
 
    const verificationStatus =
@@ -329,8 +388,10 @@ if (resolution) {
     }
 
     const handoffRequested =
-      toolsUsed.includes("transfer_to_human") ||
-      execution.termination_reason === "call_transferred";
+  toolsUsed.some((toolName) =>
+    toolName.includes("transfer_to_human")
+  ) ||
+  execution.termination_reason === "call_transferred";
 
     if (handoffRequested) {
       update.handoff = true;

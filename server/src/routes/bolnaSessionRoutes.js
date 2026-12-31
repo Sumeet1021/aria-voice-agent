@@ -69,6 +69,13 @@ router.post("/", async (req, res) => {
 
     // Keep only the supported dynamic voice settings.
     const incomingUserData = req.body?.user_data || {};
+    console.log("Aria settings received:", {
+  tone: incomingUserData.aria_tone,
+  language: incomingUserData.aria_language,
+  replyLength: incomingUserData.aria_reply_length,
+  customInstructionsPresent:
+    typeof incomingUserData.aria_custom_instructions === "string",
+});
 
     const validTones = ["Friendly", "Formal", "Empathetic"];
     const validLanguages = [

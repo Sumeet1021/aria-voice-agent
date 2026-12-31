@@ -94,5 +94,38 @@ router.get("/", async (req, res) => {
     });
   }
 });
+// Get one call record by its call ID.
+router.get("/:callId", async (req, res) => {
+  try {
+    const callId = String(req.params.callId || "").trim();
 
+    if (!callId || callId.length > 200) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid call ID.",
+      });
+    }
+
+    const call = await Call.findOne({ callId });
+
+    if (!call) {
+      return res.status(404).json({
+        success: false,
+        message: "Call record not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      call,
+    });
+  } catch (error) {
+    console.error("Call details error:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to fetch call details.",
+    });
+  }
+});
 module.exports = router;
